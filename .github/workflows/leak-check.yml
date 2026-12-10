@@ -1,0 +1,16 @@
+name: leak-check
+on: [push, pull_request]
+jobs:
+  leak-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Work-content and secret patterns
+        run: scripts/leak-check
+      - name: shellcheck
+        run: shellcheck -S warning scripts/bootstrap scripts/leak-check .githooks/pre-commit adapters/claude/hooks/no-git-hook-bypass.sh adapters/paseo/bin/*
+      - name: gitleaks (full history)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,26 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.claude/hooks/no-git-hook-bypass.sh",
+            "statusMessage": "Git hook check..."
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.claude/hooks/guard-main-push.sh",
+            "statusMessage": "Commit/push check..."
+          }
+        ]
+      }
+    ]
+  }
+}

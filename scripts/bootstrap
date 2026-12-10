@@ -1,0 +1,37 @@
+#!/bin/bash
+# Link this repo's skills, subagents, hooks and Paseo pieces into ~/.claude and ~/.paseo.
+#   scripts/bootstrap           show what would change (default; changes nothing)
+#   scripts/bootstrap --apply   make the links
+# Never replaces a file or folder that is not already a link into this repo; it reports it instead.
+# Settings (hooks in ~/.claude/settings.json, profiles in ~/.paseo/config.json) stay manual: see README.
+set -uo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+APPLY=0; [ "${1:-}" = "--apply" ] && APPLY=1
+conflicts=0
+
+link() { # link <source> <target>
+  local src="$1" dst="$2"
+  if [ -L "$dst" ] && [ "$(readlink "$dst")" = "$src" ]; then echo "  ok      $dst"; return; fi
+  if [ -e "$dst" ] || [ -L "$dst" ]; then
+    if [ -L "$dst" ] && [[ "$(readlink "$dst")" == "$ROOT"/* ]]; then :; else
+      echo "  skip    $dst exists and is not this repo's link"; conflicts=$((conflicts+1)); return
+    fi
+  fi
+  echo "  link    $dst -> $src"
+  if [ $APPLY -eq 1 ]; then mkdir -p "$(dirname "$dst")" && ln -sfn "$src" "$dst"; fi
+}
+
+echo "Claude Code"
+for s in "$ROOT"/skills/*/; do s="${s%/}"; link "$s" "$HOME/.claude/skills/$(basename "$s")"; done
+for a in "$ROOT"/adapters/claude/agents/*.md; do link "$a" "$HOME/.claude/agents/$(basename "$a")"; done
+for h in "$ROOT"/adapters/claude/hooks/*.sh; do link "$h" "$HOME/.claude/hooks/$(basename "$h")"; done
+echo "Paseo"
+# Whole folder: Paseo's bundler refuses modules whose real path is outside the plugin folder.
+link "$ROOT/adapters/paseo/lead-flow" "$HOME/.paseo/local-plugins/lead-flow"
+for b in "$ROOT"/adapters/paseo/bin/*; do link "$b" "$HOME/.paseo/bin/$(basename "$b")"; done
+
+echo
+[ $conflicts -gt 0 ] && echo "$conflicts target(s) skipped. Move them aside or merge by hand."
+if [ $APPLY -eq 0 ]; then echo "Nothing changed. Run with --apply to make the links."; else
+  echo "Done. Next: hooks into ~/.claude/settings.json, profiles into ~/.paseo/config.json, ~/.config/paseo/local.json, then: paseo plugin install ~/.paseo/local-plugins/lead-flow"
+fi
