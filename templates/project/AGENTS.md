@@ -13,7 +13,9 @@ Read `product.md` before changing behaviour. It holds the rules this product kee
 
 - Work in a worktree on a task branch. Hand-off files go in `.handoff/` (git-ignored): `brief.md`, `plan.md`, `build-notes.md`, `review.md`.
 - The user approves the plan before any build and merges the PR. Only the lead pushes the task branch and opens a draft PR once review is clean for HEAD.
+- Merge the base into a pushed branch. Never rewrite a pushed commit or force-push, and never ask another agent to.
 - The reviewer comes from a different model family than the builder, and reads the brief, the plan and the diff, not the builder's summary.
+- A finding left open records `settles: <issue, PR or the user's call>; lapses: <date or event>` and still counts as open.
 - Never skip git hooks. If one fails, fix what it reports or stop and say so.
 
 ## Checks
