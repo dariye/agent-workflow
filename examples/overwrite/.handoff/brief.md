@@ -1,4 +1,4 @@
-# Brief: implement RFC 0004 (`--overwrite`)
+# Brief: implement RFC-0004 (`--overwrite`)
 
 ## Goal
 
@@ -6,7 +6,7 @@
 
 ## Evidence
 
-- Rule: `product.md` §2 (amended 2026-11-20), D3 in `decisions.md`.
+- Rule: `product.md` §2 (amended 2026-11-20), D-003 in `decisions.md`.
 - Export entry point: `src/export.ts:41` (`assertTargetFree` throws `TargetExists`, mapped to exit 3 at `src/cli.ts:88`).
 - Prompts already exist for `tally prune`: `src/prompt.ts:12` (`confirm()`, returns false when stdin is not a TTY).
 
