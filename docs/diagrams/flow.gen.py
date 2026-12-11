@@ -1,5 +1,10 @@
 # This generator imports the excalidraw-diagrams skill from ~/.claude/skills/, outside this repo.
 # clean_svg.py drops the embedded font and rounds numbers so leak-check passes.
+# From the repository root, run these commands in order.
+# 1. python3 -I docs/diagrams/flow.gen.py
+# 2. python3 -I ~/.claude/skills/excalidraw-diagrams/scripts/export.py docs/flow.excalidraw --formats svg
+# 3. PYTHONDONTWRITEBYTECODE=1 python3 -I docs/diagrams/clean_svg.py docs/flow.svg
+# 4. scripts/leak-check docs/flow.excalidraw docs/flow.svg
 import sys, os
 sys.path.insert(0, os.path.expanduser('~/.claude/skills/excalidraw-diagrams/scripts'))
 from exd import *
@@ -62,4 +67,4 @@ def rnd(v):
 s.els[:] = [rnd(e) for e in s.els]
 for e in s.els:
     e['seed'] = e['seed'] % 9999999 + 1; e['versionNonce'] = e['versionNonce'] % 9999999 + 1
-s.save(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'flow.excalidraw'))
+s.save(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'flow.excalidraw'))

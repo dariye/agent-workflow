@@ -7,7 +7,7 @@ import { join } from "node:path";
  * untracked overlay, ~/.config/paseo/local.json, so this code can be versioned publicly:
  *   { "workRoot": "~/workspace/<name>", "personalRoot": "~/workspace/personal", "workGuidance": ["line", ...], "personalGuidance": ["line", ...] }
  * Without it the roots are ~/workspace/work and ~/workspace/personal and there is no extra guidance.
- * Copy kept identical in env-router and lead-flow (each plugin loads on its own).
+ * Copy kept identical in worktree-placement and lead-flow (each plugin loads on its own).
  */
 export const LOCAL_FILE = join(homedir(), ".config", "paseo", "local.json");
 
