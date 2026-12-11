@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+"""Check that the overwrite example is readable by storyboard status."""
+
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+repo = Path(__file__).resolve().parents[1]
+status = json.loads(subprocess.check_output(
+    [sys.executable, "-I", "skills/storyboard/scripts/status.py",
+     "--root", "examples/overwrite", "--no-beads", "--json"],
+    cwd=repo,
+    text=True,
+))
+
+decisions = [decision["id"] for decision in status["decisions"]]
+rfc_statuses = {rfc["id"]: rfc["status"] for rfc in status["rfcs"]}
+expected_decisions = ["D-001", "D-002", "D-003"]
+if decisions != expected_decisions or rfc_statuses.get("RFC-0004") != "accepted":
+    sys.exit(f"check-example: expected {expected_decisions} and accepted RFC-0004, "
+             f"got {decisions} and {rfc_statuses}")
+print("check-example: all three decisions and the accepted RFC are present")

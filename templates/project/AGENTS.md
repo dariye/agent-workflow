@@ -11,8 +11,8 @@ Read `product.md` before changing behaviour. It holds the rules this product kee
 
 ## Shipping a change
 
-- Work in a worktree on a task branch. Hand-off files go in `.handoff/` (git-ignored): `brief.md`, `plan.md`, `review.md`.
-- The human approves the plan before any build, and merges. Agents may push the task branch and open a draft PR once review is clean.
+- Work in a worktree on a task branch. Hand-off files go in `.handoff/` (git-ignored): `brief.md`, `plan.md`, `build-notes.md`, `review.md`.
+- The user approves the plan before any build and merges the PR. Only the lead pushes the task branch and opens a draft PR once review is clean for HEAD.
 - The reviewer comes from a different model family than the builder, and reads the brief, the plan and the diff, not the builder's summary.
 - Never skip git hooks. If one fails, fix what it reports or stop and say so.
 
