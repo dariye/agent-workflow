@@ -7,7 +7,7 @@ It's two things that fit together:
 - **A project practice** for changing a product on purpose: rules in `product.md`, evidence in `decisions.md`, changes as RFCs, and "three hands" so the agent that proposes a change never accepts it, builds it and approves it alone.
 - **A delivery flow** that runs on [Paseo](https://paseo.sh) with Claude Code as the lead: a Claude lead plans, Codex builds, a reviewer from the other model family checks the diff, and the user approves the plan and merges.
 
-This is a curated public copy of a working setup. See [Third-party notes](THIRD_PARTY.md) for attribution.
+This is a curated public copy of a working setup. See the [live source](https://github.com/dariye/.dotfiles) and [Third-party notes](THIRD_PARTY.md). The idea of publishing a curated library comes from [meta-team](https://github.com/gertsylvest/meta-team).
 
 ## One change, end to end
 
@@ -95,7 +95,7 @@ You need Claude Code, Paseo 0.20 or later, an authenticated Codex provider in Pa
 
 Start later stages with a profile and the matching `flow.stage` label: `validate`, `settle`, `build`, `review`, `second-reader` or `advisor`. Lead-flow applies stage rules wherever the agent opens and adds the lead workflow under the configured roots. The worktree-placement plugin keeps those worktrees under their source root. The lead carries product, decision, design and RFC rules into the brief when those files exist.
 
-The required reviewer appends each round to the pushed checkout's `.handoff/review.md`, starting with adjacent `Reviewed: <full 40-character HEAD sha>` and `Open: <n> blocker, <n> should-fix` lines. The lead pushes with `git -C <worktree> push origin <branch>` in a separate command. The Claude hook checks for a clean last round for HEAD. The native pre-push helper enforces lead-only pushes and protects main and master wherever installed.
+The required reviewer appends each round to the pushed checkout's `.handoff/review.md`, starting with adjacent `Reviewed: <full 40-character HEAD sha>` and `Open: <n> blocker, <n> should-fix` lines. The lead pushes with `git -C <worktree> push origin <branch>` in a separate command. The Claude hook checks for a clean last round for HEAD. Where installed, the native pre-push helper checks the Paseo role and protects main and master against mistakes by cooperating agents. Deliberate bypass is outside its protection.
 
 Gemini 4 Neon is an optional extra reader for personal repos and writes `review-gemini.md`. The Scout profile is retired in favor of the existing scout subagents. Fable handles settle on disputed findings, so the Opus settle profile is also retired. Check profile model IDs with `paseo provider models <provider>`.
 

@@ -106,7 +106,7 @@ install_pre_push() {
 #!/bin/sh
 # paseo agent-pre-push wrapper
 [ -n "${PASEO_AGENT_ID:-}" ] || exit 0
-[ -x "$HOME/.paseo/bin/agent-pre-push" ] || { echo "agent-pre-push missing: run rcup" >&2; exit 1; }
+[ -x "$HOME/.paseo/bin/agent-pre-push" ] || { echo "agent-pre-push missing: run scripts/bootstrap --apply" >&2; exit 1; }
 exec "$HOME/.paseo/bin/agent-pre-push" "$@"
 WRAPPER
 )"
@@ -114,15 +114,19 @@ WRAPPER
     echo "- pre-push hook at $slot: ok"
     return 0
   fi
-  if ! git config --get core.hooksPath >/dev/null && [ ! -e "$slot" ] && [ ! -L "$slot" ]; then
+  if git config --get core.hooksPath >/dev/null; then
+    echo "! core.hooksPath is set: agent guard not installed at $slot"
+  elif [ ! -e "$slot" ] && [ ! -L "$slot" ]; then
     mkdir -p "$(dirname "$slot")" || return 1
     if (set -o noclobber; printf '%s\n' "$wrapper" > "$slot"); then
       chmod +x "$slot" || return 1
       echo "+ installed agent pre-push hook at $slot"
       return 0
     fi
+    echo "! could not install agent pre-push hook at $slot"
+  else
+    echo "! pre-push hook exists at $slot: agent pushes are NOT guarded here"
   fi
-  echo "! pre-push hook exists at $slot: agent pushes are NOT guarded here"
   echo "  See adapters/paseo/README.md (Existing pre-push hooks) to add the guard by hand."
 }
 install_pre_push || exit 1

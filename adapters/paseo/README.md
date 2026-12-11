@@ -8,7 +8,7 @@
 | `profiles.example.json` | Profiles for drive, validate, advisor, Gemini second reader, settle, build and review. Profile notes describe when to pick each one. |
 | `bin/worktree-setup` | Wraps `paseo.json` setup and reports its status in `.paseo-setup.log`. |
 | `bin/project-init` | Prepares the repo's local setup, excludes and hook slot. |
-| `bin/agent-pre-push` | Allows only Paseo leads to push and blocks updates and deletions of main and master. |
+| `bin/agent-pre-push` | Checks the Paseo role and protects main and master against accidental agent pushes. |
 
 ## Install
 
@@ -36,7 +36,9 @@ The Claude hook checks the last round just before the lead runs `git -C <worktre
 
 ## Existing pre-push hooks
 
-Run `~/.paseo/bin/project-init <repo>` to prepare a checkout. It installs the wrapper only in a vacant hook slot with `core.hooksPath` unset. If it reports that agent pushes are unguarded, an existing shell hook can call the helper with this line while Git's full ref list is still available on stdin:
+The native hook guards cooperating agents against mistakes. Deliberate bypass is outside its protection.
+
+Run `~/.paseo/bin/project-init <repo>` to prepare a checkout. It installs the wrapper only in a vacant hook slot with `core.hooksPath` unset. If it leaves the slot alone, an existing shell hook can call the helper with this line while Git's full ref list is still available on stdin:
 
 ```sh
 [ -z "${PASEO_AGENT_ID:-}" ] || { "$HOME/.paseo/bin/agent-pre-push" "$@" || exit 1; }
@@ -44,4 +46,4 @@ Run `~/.paseo/bin/project-init <repo>` to prepare a checkout. It installs the wr
 
 The helper consumes stdin for leads. If the existing hook also reads the ref list, preserve and replay it to both checks when integrating by hand. Unmarked shells keep their existing behavior.
 
-The `html_render` tool comes from the Paseo artifacts-inline plugin. When it is absent, give the user the path. Check available profile models with `paseo provider models <provider>`.
+The `html_render` tool comes from the [artifacts-inline](https://github.com/nikuscs/paseo-plugins) Paseo plugin. When it is absent, give the user the path. Check available profile models with `paseo provider models <provider>`.
