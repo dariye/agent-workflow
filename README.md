@@ -89,7 +89,7 @@ Start later stages with a profile and the matching `flow.stage` label: `validate
 
 The required reviewer appends each round to the pushed checkout's `.handoff/review.md`, starting with adjacent `Reviewed: <full 40-character HEAD sha>` and `Open: <n> blocker, <n> should-fix` lines. The lead pushes with `git -C <worktree> push origin <branch>` in a separate command. The Claude hook checks for a clean last round for HEAD. Where installed, the native pre-push helper checks the Paseo role and protects main and master against mistakes by cooperating agents. Deliberate bypass is outside its protection.
 
-Gemini 4 Neon is an optional extra reader for personal repos and writes `review-gemini.md`. The Scout profile is retired in favor of the existing scout subagents. Fable handles settle on disputed findings, so the Opus settle profile is also retired. Check profile model IDs with `paseo provider models <provider>`.
+Models are sized to the task. Each stage starts on a cheap default: Codex Sol at medium for plan review, advice and Codex review on work repos, Gemini 4 Neon at medium for plan review and advice on personal repos, Opus for settle, and Codex Luna for builds where plan.md names exact small edits. Codex Astra (Deep) and Fable (Settle deep) run only on high-stakes work (spans packages or services, touches a public interface, schema, migration, auth, secrets, CI or deploy, or is hard to undo) or when the user asks. Gemini 4 Neon is also an optional extra reader for personal repos and writes `review-gemini.md`. The Scout profile is retired in favor of the existing scout subagents. Check profile model IDs with `paseo provider models <provider>`.
 
 ## Contributing
 
