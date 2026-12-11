@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { agentRequest, additions, roleOf, type Role } from "../adapters/paseo/lead-flow/server/role";
-import { GIT, NAMING, PAGES, STAGES, WORKTREE } from "../adapters/paseo/lead-flow/server/guidance";
+import { GIT, NAMING, PAGES, STAGES, WORKTREE, leadGuidance } from "../adapters/paseo/lead-flow/server/guidance";
 
 const roots = { work: "/work", personal: "/personal" };
 const input = { provider: "claude-code", labels: {}, background: false };
@@ -55,5 +55,29 @@ describe("additions", () => {
     expect(agentRequest(history, roots, () => [])).toEqual({
       ...history, env: { EXISTING: "keep", PASEO_FLOW_ROLE: "lead" },
     });
+  });
+});
+
+describe("flow rules", () => {
+  test("pushed history is append-only", () => {
+    expect(GIT).toContain("Never rewrite a pushed commit");
+    expect(GIT).toContain("never tell another agent to");
+  });
+
+  test("findings left open record a discharge and still count", () => {
+    const lead = leadGuidance("x");
+    for (const guidance of [lead, STAGES.settle]) {
+      expect(guidance).toContain("settles:");
+      expect(guidance).toContain("lapses:");
+    }
+    expect(STAGES.review).toContain("Count all findings still open");
+  });
+
+  test("each stage hands back lessons in chat", () => {
+    for (const guidance of Object.values(STAGES)) {
+      expect(guidance).toContain('"Lessons:"');
+      expect(guidance).toContain("not the hand-off file");
+    }
+    expect(leadGuidance("x")).toContain("Never put them in a public PR body");
   });
 });
