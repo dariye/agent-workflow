@@ -28,10 +28,13 @@ for h in "$ROOT"/adapters/claude/hooks/*.sh; do link "$h" "$HOME/.claude/hooks/$
 echo "Paseo"
 # Whole folder: Paseo's bundler refuses modules whose real path is outside the plugin folder.
 link "$ROOT/adapters/paseo/lead-flow" "$HOME/.paseo/local-plugins/lead-flow"
+link "$ROOT/adapters/paseo/worktree-placement" "$HOME/.paseo/local-plugins/worktree-placement"
 for b in "$ROOT"/adapters/paseo/bin/*; do link "$b" "$HOME/.paseo/bin/$(basename "$b")"; done
 
 echo
 [ $conflicts -gt 0 ] && echo "$conflicts target(s) skipped. Move them aside or merge by hand."
 if [ $APPLY -eq 0 ]; then echo "Nothing changed. Run with --apply to make the links."; else
-  echo "Done. Next: hooks into ~/.claude/settings.json, profiles into ~/.paseo/config.json, ~/.config/paseo/local.json, then: paseo plugin install ~/.paseo/local-plugins/lead-flow"
+  echo "Done. Next: hooks into ~/.claude/settings.json, profiles into ~/.paseo/config.json, ~/.config/paseo/local.json, then install both plugins:"
+  echo "  paseo plugin install ~/.paseo/local-plugins/lead-flow"
+  echo "  paseo plugin install ~/.paseo/local-plugins/worktree-placement"
 fi
