@@ -10,7 +10,7 @@ One read-only advisor agent in Paseo. It judges; you decide and do the work. Bas
 ## 1. Pick the profile
 
 1. If the user named a profile, use it.
-2. Otherwise use the `advisor` profile (Codex Astra, high thinking, read-only notes). It's a different model family from a Claude caller, which is the point.
+2. Otherwise pick by repo: personal repos and personal questions use `advisor-gemini` (Gemini 4 Neon, medium); work repos use `advisor` (Codex Sol, medium), never Antigravity. Use `deep-codex` (Codex Astra, high) only for one-way-door decisions or when the user asks. Each is a different model family from a Claude caller, which is the point.
 3. If there's no `advisor` profile, pick the profile whose notes fit best, and tell the user which one you picked. Profile notes don't reach the child, so the brief has to carry the job.
 
 Read profiles with `list_profiles` (MCP) or `jq .daemon.agentProfiles ~/.paseo/config.json` (CLI). Materialize the profile: `provider/model`, `modeId`, `thinkingOptionId`, `featureValues`.
