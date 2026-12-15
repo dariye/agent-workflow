@@ -1,9 +1,17 @@
 # Lead flow
 
-Lead-flow adds instructions for interactive agent opens. Launch agents from profiles with a `flow.stage` label of `validate`, `settle`, `build`, `review`, `second-reader` or `advisor`. Stage instructions apply across roots and for labelled background agents. Under the configured roots, agents also get Git, naming and handoff rules, plus setup instructions in worktrees.
+This reference explains how the Paseo plugin sets agent roles and adds workflow instructions.
 
-The plugin sets `PASEO_FLOW_ROLE` on every open. A foreground, unlabelled Claude agent without a parent is a lead. Other unlabelled agents are workers. An invalid stage label sets `unknown`. The flow assigns pushes to leads. Where the wrapper is installed, `agent-pre-push` checks the role and protects main and master against mistakes by cooperating agents. Deliberate bypass is outside its protection. See the [Paseo README](../README.md#existing-pre-push-hooks) for the line to add to an existing hook.
+## Roles and stages
 
-Leads write the brief and plan, validate when required, settle disputed blockers or high findings, and get the user's approval before build. The required reviewer writes each round to `<repo toplevel>/.handoff/review.md` starting with adjacent `Reviewed: <full 40-character HEAD sha>` and `Open: <n> blocker, <n> should-fix` lines. The Claude hook looks for a clean last round for HEAD on pushes and draft PR creation. Follow [PR-WATCH.md](PR-WATCH.md) after opening the draft. The optional Gemini reader writes `review-gemini.md`.
+Lead-flow sets `PASEO_FLOW_ROLE` every time an agent opens. A foreground Claude agent with no parent and no stage label becomes a lead. Other agents without a stage label get `worker`. An unrecognized stage label gives the agent `unknown`.
 
-Both roots get the product, decision, design and RFC rules when those files exist in the repo. Personal extra lines come from `personalGuidance` in `~/.config/paseo/local.json`. Work leads read `<workRoot>/.paseo/guidance.json` at each interactive open and use the overlay's legacy `workGuidance` only if that file is absent.
+Start stage agents from profiles with a `flow.stage` label. Use `validate` for plan review and `settle` to decide a disputed blocker or high finding. The other labels are `build`, `review`, `second-reader` and `advisor`. Stage instructions apply to interactive sessions in any repo, including labelled agents running in the background.
+
+## Repo rules and push guards
+
+Under `workRoot` and `personalRoot`, interactive agents get Git, naming and hand-off rules, plus setup instructions in worktrees. Background workers are exempt from these repo instructions. Leads bring applicable product, decision, design and RFC rules into the brief. Personal instructions come from `personalGuidance` in the local config file, `~/.config/paseo/local.json`. Work leads read `<workRoot>/.paseo/guidance.json` each time they open an interactive session and fall back to the local config's legacy `workGuidance` only if that file is absent.
+
+Leads write the brief and plan, start plan review when required, and start settle when they dispute a blocker or high finding. The user approves the plan before the build. The required reviewer appends each round to the checkout's `.handoff/review.md`. Start each round with adjacent `Reviewed: <full 40-character HEAD sha>` and `Open: <n> blocker, <n> should-fix` lines. The optional Gemini `second-reader` stage writes `review-gemini.md`.
+
+Only leads push task branches and open draft PRs. The Claude hook checks that the latest round is clean for HEAD before either command. Where installed, the native pre-push hook checks the Paseo role and protects `main` and `master` against accidental pushes. The hook protects against mistakes by agents following the workflow, with deliberate bypass outside its protection. See the [Paseo adapter](../README.md#existing-pre-push-hooks) for Git hook setup and follow [PR-WATCH.md](PR-WATCH.md) after opening the draft.

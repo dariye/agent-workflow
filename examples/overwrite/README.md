@@ -16,4 +16,4 @@ c90e44a  export: add --overwrite with confirmation     Co-Authored-By: Codex    
 d01f7b2  export: refuse --overwrite on a directory     Co-Authored-By: Codex           Run: r-19   (review fix)
 ```
 
-The drafter didn't accept, the accepter (Codex, run r-18) is not the build run (r-19), and the reviewer was Claude.
+One session drafted the RFC. Codex accepted it in session r-18 and built it in a separate session, r-19. Claude reviewed the build.
