@@ -12,7 +12,7 @@
 
 ## Constraints
 
-- Without `--overwrite`, behaviour and exit codes stay exactly as they are (§2, §3).
+- Without `--overwrite`, behavior and exit codes stay exactly as they are (§2, §3).
 - `--overwrite` without a TTY and without `--yes`: exit 2.
 - Target must be a regular file (RFC verdict).
 

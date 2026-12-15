@@ -13,7 +13,7 @@
 ## Install
 
 1. From the repo root, run `scripts/bootstrap` to preview the links. Run `scripts/bootstrap --apply` to create them.
-2. In your local config file, `~/.config/paseo/local.json` (the overlay), set `workRoot` and `personalRoot` to your work and personal repo folders. Copy the profiles you want into `daemon.agentProfiles` in `~/.paseo/config.json` and run `paseo daemon reload`.
+2. In your local config file, `~/.config/paseo/local.json`, set `workRoot` and `personalRoot` to your work and personal repo folders. Copy the profiles you want into `daemon.agentProfiles` in `~/.paseo/config.json` and run `paseo daemon reload`.
 3. Install both plugins:
 
    ```sh
@@ -41,7 +41,7 @@ The Claude hook checks the last round just before the lead runs `git -C <worktre
 
 ## Existing pre-push hooks
 
-For agents following the flow, the native hook checks the Paseo role and protects `main` and `master` against accidental pushes.
+The native hook checks the Paseo role and guards against accidental pushes to `main` and `master`. The hook protects against mistakes by agents following the workflow, with deliberate bypass outside its protection.
 
 Run `~/.paseo/bin/project-init <repo>` to prepare a checkout. It installs the wrapper only if the repo's default Git hooks directory has no `pre-push` hook and `core.hooksPath` is unset. If installation leaves the existing hook in place, an existing shell hook can call the helper with this line while Git's full ref list is still available on stdin:
 
@@ -55,7 +55,7 @@ The helper consumes stdin for leads. If the existing hook also reads the ref lis
 
 - For plan review and advice, the defaults are Codex Sol at medium on work repos and Gemini 4 Neon at medium on personal repos. Codex Sol at medium is also the default for Codex review on work repos.
 - Use Opus for settle. Use Codex Luna for small builds where the plan names exact edits to docs, copy, config or a few lines in one or two files.
-- Use Codex Astra (Deep) and Fable (Settle deep) only for high-stakes work or when the user asks. That includes changes that span packages or services, touch a public interface, schema, migration, auth, secrets, CI or deploy, or are hard to undo.
+- Use Codex Astra (Deep) and Fable (Settle deep) only for high-stakes work or when you ask. That includes changes that span packages or services, touch a public interface, schema, migration, auth, secrets, CI or deploy, or are hard to undo.
 
 Check available profile models with `paseo provider models <provider>`.
 

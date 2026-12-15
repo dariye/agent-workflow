@@ -7,7 +7,7 @@ It's two things that fit together:
 - **A project practice** for changing a product on purpose. Keep the rules in `product.md` and the reasons in `decisions.md`. Propose a new or changed rule in a written request for comments (RFC). The "three hands" rule gives drafting, accepting and building to separate agent sessions. A different session reviews the build.
 - **A delivery flow** that runs on [Paseo](https://paseo.sh), a local tool that lets coding agents start and coordinate other agents. Claude Code leads and writes the plan, Codex builds, and a reviewer from a different model family checks the changes. You approve the plan and merge the pull request (PR).
 
-This is a curated public copy of a working setup. See the [live source](https://github.com/dariye/.dotfiles) and [Third-party notes](THIRD_PARTY.md). [Meta-team](https://github.com/gertsylvest/meta-team) inspired this public library and several of its practices. Keep history by adding to it, record what will resolve each open finding and when the exception expires, report short lessons at the end of each stage, and keep an editable diagram source next to the image.
+This is a curated public copy of a working setup. See the [live source](https://github.com/dariye/.dotfiles) and [Third-party notes](THIRD_PARTY.md). The idea of publishing a curated library comes from [meta-team](https://github.com/gertsylvest/meta-team). We also borrowed four practices from meta-team. History is append-only, findings left open carry a note on what will resolve them and when the exception expires, each stage ends with short lessons, and the editable diagram source sits next to the image.
 
 ## One change, end to end
 
@@ -91,9 +91,9 @@ Then:
 
 ### How the full flow runs
 
-- **Stages.** The lead starts each stage with a Paseo profile and a matching `flow.stage` label. Use `validate` for plan review, `settle` for disputed blockers or high findings, and `build`, `review`, `second-reader` or `advisor` for the other stages as needed. Stage rules apply in interactive sessions in any repo. Worktrees for repos under the configured roots stay under their source root. The lead carries applicable product, decision, design and RFC rules into the brief.
-- **Push guard.** The required reviewer appends each round to `.handoff/review.md` in the task checkout. The Claude hook checks that the latest round is clean for HEAD before a lead pushes or opens a draft PR. The optional Git pre-push hook checks the Paseo role and guards against accidental pushes to `main` or `master`.
-- **Models.** Use the stage's default profile for routine work and the small build profile for exact, small edits. Use the deeper profiles for high-stakes work, such as changes to public interfaces, schemas, auth or CI, or when you ask for them. See the [Paseo adapter](adapters/paseo/README.md#model-profiles).
+- **Stages.** The lead starts each stage with a Paseo profile and a matching `flow.stage` label. The lead uses `validate` for plan review, `settle` for disputed blockers or high findings, and `build`, `review`, `second-reader` or `advisor` for the other stages as needed. Stage rules apply in interactive sessions in any repo. Worktrees for repos under the configured roots stay under their source root. The lead carries applicable product, decision, design and RFC rules into the brief.
+- **Push guard.** The required reviewer appends each round to `.handoff/review.md` in the task checkout. The Claude hook checks that the latest round is clean for HEAD before a lead pushes or opens a draft PR. The optional Git pre-push hook checks the Paseo role and guards against accidental pushes to `main` or `master`. The hook protects against mistakes by agents following the workflow, with deliberate bypass outside its protection.
+- **Models.** The lead picks the stage's default profile for routine work and the small build profile for exact, small edits. The lead picks a deeper profile for high-stakes work, such as changes to public interfaces, schemas, auth or CI, or when you ask for one. See the [Paseo adapter](adapters/paseo/README.md#model-profiles).
 
 ## Contributing
 
