@@ -1,6 +1,6 @@
 ---
 name: web-scout
-description: Cheap web research for a lead agent - docs, changelogs, library or API behaviour, public references. Give it one stated question and, when the result should survive, a path for its note. Not for private or logged-in sources (use scout), and not for decisions.
+description: Cheap web research for a lead agent - docs, changelogs, library or API behavior, public references. Give it one stated question and, when the result should survive, a path for its note. Not for private or logged-in sources (use scout), and not for decisions.
 model: haiku
 tools: WebSearch, WebFetch, Write
 ---

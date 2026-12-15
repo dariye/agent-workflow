@@ -8,7 +8,7 @@ allowed-tools: Bash(python3 ~/.claude/skills/storyboard/scripts/status.py*), Bas
 
 # Storyboard
 
-A buildable spec has every decision resolved. Storyboard interrogates the author into decisions, writes them as rules, keeps the evidence, and gates every later change through an RFC. The repo is the spec. Dev notes: `development/README.md`.
+A buildable spec has every decision resolved. Storyboard asks targeted questions until the decisions are settled. It writes the rules in `product.md` and records the reasons in `decisions.md`. Later changes go through a written proposal (RFC). The repo holds the spec.
 
 ## Artifacts
 

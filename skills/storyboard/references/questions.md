@@ -28,7 +28,7 @@ Stop here if the user only wanted the premise sharpened. The Premise alone is a 
 | Which choice can never be retrofitted? (URL shape, id scheme, storage engine, tenancy) | reversible-looking irreversibles | name the bet, record it as a decision now |
 | One tenant per user, or many? | data-model rework | one / many / no tenant concept |
 | Where does this system's own output re-enter its input (its commits, its files, its events)? What excludes it? | self-triggering loops | excluded by path / by author / by marker / nothing (say why safe) |
-| First run on an empty system: no data, no cursor, no prior output. What exists after it? | undefined bootstrap | a bootstrap scene / a manual step named in handoff / nothing needed (say why) |
+| First run on an empty system: no data, no cursor, no prior output. What exists after it? | undefined bootstrap | a bootstrap scene / a manual step named in the hand-off / nothing needed (say why) |
 | How often does anything periodic run, and what waits on it? | undefined cadence | a number with a unit; or "event-driven, never periodic" |
 
 ## Cast (one entity at a time)

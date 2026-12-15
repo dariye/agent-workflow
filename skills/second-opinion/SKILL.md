@@ -1,11 +1,11 @@
 ---
 name: second-opinion
-description: Ask a Paseo advisor agent (Codex by default) for a second opinion on the current task, and keep it for follow-ups. The user's version of the bundled paseo-advisor; prefer this one. Use when the user says "advisor", "second opinion", "poke the advisor", "ask the advisor again", "what does Codex think", or wants an outside take without handing over the work.
+description: Ask a Paseo advisor agent (Codex by default) for a second opinion on the current task, and keep it for follow-ups. This skill extends Paseo's built-in paseo-advisor. Prefer this one when both are installed. Use when the user says "advisor", "second opinion", "poke the advisor", "ask the advisor again", "what does Codex think", or wants an outside take without handing over the work.
 ---
 
 # Second opinion
 
-One read-only advisor agent in Paseo. It judges; you decide and do the work. Based on the bundled `paseo-advisor`, with four additions: a dedicated profile, sources prepared before the handoff, reading the whole reply, and follow-ups to the same agent.
+One read-only advisor agent in Paseo. It judges; you decide and do the work. Based on the bundled `paseo-advisor`, with four additions: a dedicated profile, sources prepared before the hand-off, reading the whole reply, and follow-ups to the same agent.
 
 ## 1. Pick the profile
 
@@ -15,7 +15,7 @@ One read-only advisor agent in Paseo. It judges; you decide and do the work. Bas
 
 Read profiles with `list_profiles` (MCP) or `jq .daemon.agentProfiles ~/.paseo/config.json` (CLI). Materialize the profile: `provider/model`, `modeId`, `thinkingOptionId`, `featureValues`.
 
-## 2. Prepare the evidence before the handoff
+## 2. Prepare the evidence before the hand-off
 
 Codex has no MCP and asks before every network call. Hand it local paths:
 

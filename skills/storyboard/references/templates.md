@@ -1,6 +1,6 @@
 # Templates
 
-Exact skeletons for the three artifacts and the handoff README. Headings are fixed: agents locate sections by them and diffs stay readable. Two dialects; `status.py` reports which one a repo uses. Never mix them in one repo.
+Exact skeletons for the three artifacts and the hand-off README. Headings are fixed: agents locate sections by them and diffs stay readable. Two dialects; `status.py` reports which one a repo uses. Never mix them in one repo.
 
 ## Dialect summary
 
