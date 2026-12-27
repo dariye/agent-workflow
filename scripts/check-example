@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Check the overwrite example with precedent."""
+"""Check the overwrite example with precedent, and that its story is still there."""
 
+import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -10,4 +12,15 @@ if not shutil.which("precedent"):
     sys.exit("check-example: precedent is not installed. Install it as "
              "https://github.com/dariye/precedent#install says, then run this again.")
 example = Path(__file__).resolve().parents[1] / "examples/overwrite"
-sys.exit(subprocess.call(["precedent", "check", "--strict"], cwd=example))
+failed = subprocess.call(["precedent", "check", "--strict"], cwd=example)
+if failed:
+    sys.exit(failed)
+status = json.loads(subprocess.check_output(["precedent", "status", "--json"], cwd=example))
+# The JSON only counts decisions, so their numbers come from the headings.
+decisions = (example / "decisions.md").read_text()
+missing = [f"decision {n}" for n in (1, 2) if not re.search(rf"^## {n}\. ", decisions, re.M)]
+if not any(rfc["number"] == "0004" and rfc["status"] == "accepted" for rfc in status["rfcs"]):
+    missing.append("an accepted RFC 0004")
+if missing:
+    sys.exit(f"check-example: the example has lost {' and '.join(missing)}.")
+print("check-example: decisions 1 and 2 and the accepted RFC 0004 are there")
