@@ -10,7 +10,7 @@ Everything the next stage needs. It has no other context.
 
 ## Constraints
 
-<Rules (§n), interfaces that must not change, out of scope.>
+<Rules and their decisions (`§N`), interfaces that must not change, out of scope.>
 
 ## Done when
 
