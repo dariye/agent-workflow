@@ -16,6 +16,6 @@ c90e44a  export: add --overwrite with confirmation     Co-Authored-By: Codex    
 d01f7b2  export: refuse --overwrite on a directory     Co-Authored-By: Codex           Run: r-19   (review fix)
 ```
 
-[`precedent.toml`](precedent.toml) lets [precedent](https://github.com/dariye/precedent) check that every `§` and RFC number here points at something. Run `precedent check` in this folder, or `scripts/check-example` from the root.
+[`precedent.toml`](precedent.toml) lets [precedent](https://github.com/dariye/precedent) check that every `§` and RFC number in `product.md`, `decisions.md` and `rfcs/` points at something. Run `precedent check` in this folder, or `scripts/check-example` from the root.
 
 One session drafted the RFC. Codex accepted it in session r-18 and built it in a separate session, r-19. Claude reviewed the build.

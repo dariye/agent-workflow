@@ -7,7 +7,7 @@ It's two things that fit together:
 - **A project practice** for changing a product on purpose. Keep the rules in `product.md` and the reasons in `decisions.md`. Propose a new or changed rule in a written request for comments (RFC). The "three hands" rule gives drafting, accepting and building to separate agent sessions. A different session reviews the build.
 - **A delivery flow** that runs on [Paseo](https://paseo.sh), a local tool that lets coding agents start and coordinate other agents. Claude Code leads and writes the plan, Codex builds, and a reviewer from a different model family checks the changes. You approve the plan and merge the pull request (PR).
 
-This is a curated public copy of a working setup. See the [live source](https://github.com/dariye/.dotfiles) and [Third-party notes](THIRD_PARTY.md). The idea of publishing a curated library comes from [meta-team](https://github.com/gertsylvest/meta-team). We also borrowed four practices from meta-team. History is append-only, findings left open carry a note on what will resolve them and when the exception expires, each stage ends with short lessons, and the editable diagram source sits next to the image.
+This is a curated public copy of a working setup. See the [live source](https://github.com/dariye/.dotfiles) and [Third-party notes](THIRD_PARTY.md). The idea of publishing a curated library comes from [meta-team](https://github.com/gertsylvest/meta-team). We also borrowed four practices from meta-team. Pushed Git history is append-only, findings left open carry a note on what will resolve them and when the exception expires, each stage ends with short lessons, and the editable diagram source sits next to the image.
 
 ## One change, end to end
 

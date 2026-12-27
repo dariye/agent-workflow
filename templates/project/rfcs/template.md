@@ -2,10 +2,11 @@
 
 - **Status**: Draft
 - **Decision**: §N, once accepted
+- **Built**:
 
 **How it fits:** <it adds a rule, or it contradicts §N: which rule, and why.>
 
-**Drafted by:** <model and run id, or a person>. Name the file `NNNN-title.md` and add its row to `README.md`.
+**Drafted by:** <model and run id, or a person>.
 
 ## Problem
 

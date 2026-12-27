@@ -2,6 +2,7 @@
 
 - **Status**: Accepted 2026-11-20
 - **Decision**: §2
+- **Built**: 2026-11-21, `--overwrite` with a confirmation, and `--yes` for scripts
 
 **How it fits:** it contradicts §2 as it stood, which refused every overwrite. The flag makes one exception: refusing stays the default, and replacing a report takes an explicit flag and a confirmation.
 

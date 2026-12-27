@@ -24,6 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install precedent
+        shell: bash  # adds pipefail, so a failed download fails here
         run: |
           curl --proto '=https' --tlsv1.2 -LsSf https://github.com/dariye/precedent/releases/download/v0.1.1/precedent-installer.sh | sh
           echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
