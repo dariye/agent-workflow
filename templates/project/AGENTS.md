@@ -4,7 +4,7 @@ Read `product.md` before changing behavior. It holds the rules this product keep
 
 ## Changing a rule
 
-- A change that breaks or adds a rule starts as an RFC in `rfcs/` (copy `rfcs/template.md`). Say which rule it changes and which decision (`§N`) it contradicts, if any.
+- A change that breaks or adds a rule starts as an RFC in `rfcs/` (follow `rfcs/README.md`). Say which rule it changes and which decision (`§N`) it contradicts, if any.
 - **Three hands:** the agent that drafts an RFC does not accept it; the agent that accepts it does not build it; the agent that builds it does not review it. On every commit, add a `Co-Authored-By:` trailer naming your model and a `Run: <id>` trailer. Use a session or run ID that distinguishes this run from other runs.
 - Accepting is its own commit. It touches only `rfcs/`, `product.md` and `decisions.md`, and records the reason. Rewrite a changed rule or decision in place; git keeps the old text.
 - Until an RFC is accepted, nobody builds it.
