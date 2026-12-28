@@ -1,11 +1,8 @@
 # <Product> rules
 
-The rules this product keeps. Each one is numbered so RFCs and reviews can cite it. Change a rule only through an accepted RFC; record why in `decisions.md`.
+The rules this product keeps. A rule cites the decision behind it as `§N`, where N is the entry's number in `decisions.md`. Change a rule only through an accepted RFC.
 
-## §1 <Rule title>
+## <Area>
 
-<One or two sentences: what always or never happens, from the user's side.>
-
-## §2 <Rule title>
-
-<...>
+- <What always or never happens, from the user's side> (§N).
+- <...>

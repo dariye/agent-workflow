@@ -7,7 +7,7 @@ It's two things that fit together:
 - **A project practice** for changing a product on purpose. Keep the rules in `product.md` and the reasons in `decisions.md`. Propose a new or changed rule in a written request for comments (RFC). The "three hands" rule gives drafting, accepting and building to separate agent sessions. A different session reviews the build.
 - **A delivery flow** that runs on [Paseo](https://paseo.sh), a local tool that lets coding agents start and coordinate other agents. Claude Code leads and writes the plan, Codex builds, and a reviewer from a different model family checks the changes. You approve the plan and merge the pull request (PR).
 
-This is a curated public copy of a working setup. See the [live source](https://github.com/dariye/.dotfiles) and [Third-party notes](THIRD_PARTY.md). The idea of publishing a curated library comes from [meta-team](https://github.com/gertsylvest/meta-team). We also borrowed four practices from meta-team. History is append-only, findings left open carry a note on what will resolve them and when the exception expires, each stage ends with short lessons, and the editable diagram source sits next to the image.
+This is a curated public copy of a working setup. See the [live source](https://github.com/dariye/.dotfiles) and [Third-party notes](THIRD_PARTY.md). The idea of publishing a curated library comes from [meta-team](https://github.com/gertsylvest/meta-team). We also borrowed four practices from meta-team. Pushed Git history is append-only, findings left open carry a note on what will resolve them and when the exception expires, each stage ends with short lessons, and the editable diagram source sits next to the image.
 
 ## One change, end to end
 
@@ -17,13 +17,13 @@ The example in [`examples/overwrite/`](examples/overwrite/) follows a small expo
 
 <sub>You approve the plan and you merge. Agents handle the steps in between. [Editable diagram](docs/flow.excalidraw) and [generator](docs/diagrams/flow.gen.py).</sub>
 
-1. **Decide whether the product should change.** The RFC names the rule it would break and why. A different session accepts it by amending the rule and recording the reason, or refuses it. Until then no builder may implement it. The `storyboard` skill runs this.
+1. **Decide whether the product should change.** The RFC names the rule it would break and why. A different session accepts it by rewriting the rule and recording the reason, or refuses it. Until then no builder may implement it. [precedent](https://github.com/dariye/precedent) sets the format: its skill writes these files, and `precedent check` confirms that what they cite exists.
 2. **Ship it.** The lead agent (Claude) works in a Git worktree, a separate checkout on the task branch. It writes the goal and facts in `brief.md` and the approach in `plan.md`. These hand-off files pass context between sessions and stay in the local `.handoff/` folder.
 
    A public CLI flag changes the interface, so Codex reviews the plan in `plan-review.md`. The lead applies the findings it accepts. If it disputes a blocker or high-severity finding, a separate session called `settle` decides the point.
 
    After you approve the plan, Codex builds with tests and writes `build-notes.md`. A fresh Claude reviewer reads the brief, plan and diff, then verifies the build notes. Once review is clean, the lead opens a draft PR and follows checks and comments until you merge.
-3. **Keep what matters.** The amended rule, the accepted RFC and the regression test live in git. The hand-off files stay local and disposable.
+3. **Keep what matters.** The new rule, the accepted RFC and the regression test live in git. The hand-off files stay local and disposable.
 
 A small fix that a rule already covers skips the RFC, and can skip plan review if the lead says why at the top of `plan.md`.
 
@@ -46,9 +46,9 @@ From 10 November to 10 December 2026, the author merged 42 PRs across six person
 
 | Path | What it is |
 |---|---|
-| [`examples/overwrite/`](examples/overwrite/) | The worked example: product rules, decisions, the RFC before and after acceptance, and the hand-off files of the build. All fictional. |
-| [`templates/project/`](templates/project/) | Starting files for your own project: `AGENTS.md`, `product.md`, `decisions.md`, an RFC template, hand-off templates, a review checklist. |
-| [`skills/storyboard/`](skills/storyboard/) | Claude Code skill that writes and gates `product.md`, `decisions.md` and RFCs. |
+| [`examples/overwrite/`](examples/overwrite/) | The worked example: product rules, decisions, the accepted RFC, and the hand-off files of the build. All fictional. |
+| [`templates/project/`](templates/project/) | Starting files for your own project: `AGENTS.md`, `product.md`, `decisions.md`, `precedent.toml`, an RFC template and index, hand-off templates, a review checklist. |
+| [precedent](https://github.com/dariye/precedent) (its own repo) | The command and skill that write and check `product.md`, `decisions.md` and RFCs. |
 | [`skills/second-opinion/`](skills/second-opinion/) | Claude Code skill that asks a Paseo advisor agent (Codex by default) for a read-only second opinion. |
 | [`adapters/claude/`](adapters/claude/) | The `scout` (Sonnet) and `web-scout` (Haiku) research subagents, and two git guards: no skipped hooks, and ask before commits or pushes to main. |
 | [`adapters/paseo/`](adapters/paseo/) | The `lead-flow` and `worktree-placement` plugins, stage profiles, PR watch and worktree scripts. |
@@ -56,9 +56,9 @@ From 10 November to 10 December 2026, the author merged 42 PRs across six person
 
 ## Try it
 
-**Just the practice (git only).** Copy `templates/project/` into a repo and read `examples/overwrite/` once. Draft your first RFC in one agent session, then accept or refuse it in a different session.
+**Just the practice (git only).** Copy `templates/project/` into a repo and read `examples/overwrite/` once. Draft your first RFC in one agent session, then accept or refuse it in a different session. To check the citations, install precedent ([Install](https://github.com/dariye/precedent#install)) and run `precedent check`.
 
-**The skills (Claude Code).** Link or copy `skills/storyboard` and `skills/second-opinion` into `~/.claude/skills/`. The second-opinion skill needs Paseo.
+**The skills (Claude Code).** Install the precedent command as its [Install](https://github.com/dariye/precedent#install) section says, and add its skill with `npx skills add dariye/precedent` (add `-g` for all your projects). Link or copy `skills/second-opinion` into `~/.claude/skills/`. The second-opinion skill needs Paseo. If you linked a skill that has since left this repo, delete the dead link in `~/.claude/skills/`.
 
 **The full flow (Claude Code + Paseo + Codex).**
 

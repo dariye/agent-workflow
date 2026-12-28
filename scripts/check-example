@@ -1,23 +1,26 @@
 #!/usr/bin/env python3
-"""Check that the overwrite example is readable by storyboard status."""
+"""Check the overwrite example with precedent, and that its story is still there."""
 
 import json
 from pathlib import Path
+import re
+import shutil
 import subprocess
 import sys
 
-repo = Path(__file__).resolve().parents[1]
-status = json.loads(subprocess.check_output(
-    [sys.executable, "-I", "skills/storyboard/scripts/status.py",
-     "--root", "examples/overwrite", "--no-beads", "--json"],
-    cwd=repo,
-    text=True,
-))
-
-decisions = [decision["id"] for decision in status["decisions"]]
-rfc_statuses = {rfc["id"]: rfc["status"] for rfc in status["rfcs"]}
-expected_decisions = ["D-001", "D-002", "D-003"]
-if decisions != expected_decisions or rfc_statuses.get("RFC-0004") != "accepted":
-    sys.exit(f"check-example: expected {expected_decisions} and accepted RFC-0004, "
-             f"got {decisions} and {rfc_statuses}")
-print("check-example: all three decisions and the accepted RFC are present")
+if not shutil.which("precedent"):
+    sys.exit("check-example: precedent is not installed. Install it as "
+             "https://github.com/dariye/precedent#install says, then run this again.")
+example = Path(__file__).resolve().parents[1] / "examples/overwrite"
+failed = subprocess.call(["precedent", "check", "--strict"], cwd=example)
+if failed:
+    sys.exit(failed)
+status = json.loads(subprocess.check_output(["precedent", "status", "--json"], cwd=example))
+# The JSON only counts decisions, so their numbers come from the headings.
+decisions = (example / "decisions.md").read_text()
+missing = [f"decision {n}" for n in (1, 2) if not re.search(rf"^## {n}\. ", decisions, re.M)]
+if not any(rfc["number"] == "0004" and rfc["status"] == "accepted" for rfc in status["rfcs"]):
+    missing.append("an accepted RFC 0004")
+if missing:
+    sys.exit(f"check-example: the example has lost {' and '.join(missing)}.")
+print("check-example: decisions 1 and 2 and the accepted RFC 0004 are there")

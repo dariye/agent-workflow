@@ -1,10 +1,12 @@
 # Decisions
 
-Why the rules in `product.md` are what they are. Newest at the bottom. Amend with a dated line; never rewrite an entry.
+Why the rules in `product.md` are what they are. Write one numbered entry for each decision, so `§1` cites entry 1. When a decision changes, rewrite its entry and date. Git keeps the old text.
 
-## D1 <Decision> (YYYY-MM-DD)
+Write your entries below the code block, not inside it: precedent doesn't read what is inside. Each entry has this shape:
 
-- **Rule:** §n
-- **Decided:** <what>
-- **Because:** <evidence: a user report, a measurement, an incident>
-- **Accepted by:** <hand: model + run id, or a person>
+```markdown
+## 1. <Title>: **<choice>**
+
+Decided YYYY-MM-DD. <Why: a user report, a measurement, an incident.> Accepted by <model and run id, or a person>.
+**Refused:** <what was turned down>.
+```
