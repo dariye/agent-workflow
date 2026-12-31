@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { agentRequest, additions, roleOf, type Role } from "../adapters/paseo/lead-flow/server/role";
-import { GIT, NAMING, PAGES, STAGES, WORKTREE, leadGuidance } from "../adapters/paseo/lead-flow/server/guidance";
+import { APPROVAL, GIT, NAMING, PAGES, STAGES, WORKTREE, leadGuidance } from "../adapters/paseo/lead-flow/server/guidance";
 
 const roots = { work: "/work", personal: "/personal" };
 const input = { provider: "claude-code", labels: {}, background: false };
@@ -88,5 +88,43 @@ describe("flow rules", () => {
       expect(guidance).toContain("not the hand-off file");
     }
     expect(leadGuidance("x")).toContain("Never put them in a public PR body");
+  });
+
+  test("plan approval asks with page, text and question in order and requires an answer", () => {
+    const lead = leadGuidance("x");
+    expect(lead).toContain(APPROVAL);
+    expect(lead).not.toContain("When asking the user to approve a plan with full review");
+
+    const page = APPROVAL.indexOf("1. The page:");
+    const text = APPROVAL.indexOf("2. The text:");
+    const question = APPROVAL.indexOf("3. Last, one question with AskUserQuestion");
+    expect(page).toBeGreaterThan(-1);
+    expect(text).toBeGreaterThan(page);
+    expect(question).toBeGreaterThan(text);
+
+    expect(APPROVAL).toContain("Approve, Change and Hold");
+    expect(APPROVAL).toContain("No answer, a dismissed question or an error is not a yes.");
+    expect(APPROVAL).toContain("A typed yes counts.");
+    expect(APPROVAL).toContain("If the plan changes after you asked, ask again.");
+  });
+
+  test("only leads receive plan approval rules through additions", () => {
+    expect(typeof APPROVAL).toBe("string");
+    expect(APPROVAL.length).toBeGreaterThan(0);
+
+    for (const root of ["personal", "work"] as const) {
+      const cwd = `${roots[root]}/.worktrees/example`;
+      const forRole = (role: Role, background = false, dir = cwd) =>
+        additions({ agentId: "test", purpose: "interactive", cwd: dir, background }, role, roots, () => []).join("\n");
+
+      expect(forRole("lead")).toContain(APPROVAL);
+      expect(forRole("lead", false, `${roots[root]}/example`)).toContain(APPROVAL);
+      for (const background of [false, true]) {
+        expect(forRole("worker", background)).not.toContain(APPROVAL);
+        for (const stage of Object.keys(STAGES) as (keyof typeof STAGES)[]) {
+          expect(forRole(stage, background)).not.toContain(APPROVAL);
+        }
+      }
+    }
   });
 });
